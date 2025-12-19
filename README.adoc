@@ -1,0 +1,66 @@
+== Advent of Code 2025
+
+This repository hosts my {cpp} solution to Advent of Code 2025 quiz.
+
+I got fun to experiment some modern {cpp} features:
+
+* generic lambdas
+* `std::from_char()` `std::to_char()`
+* `std::generator` (synchronous coroutine)
+* range adaptors
+* range algorithms
+* `std::mdspan`
+
+For some solutions, I used a functional approach, and in other cases
+I combined `std::generator` with range adaptors and range algorithms.
+
+== Requirements
+
+* a {cpp}23 compatible compiler (g{plus}{plus}14, clang{plus}{plus}18, ...)
+* CMake >= 3.20
+* ninja
+
+== How to build
+
+CMake can generate the build system and build the project. You can either use the modern cmake-presets feature (recommended), or manually specify all options on the command line.
+
+=== Using cmake-presets (recommended)
+
+The simplest way to configure and build the project is to use the provided `CMakePresets.json` file. This allows you to select compiler and build type easily.
+
+To configure and build with a preset (for example, GNU Debug):
+
+[bash]
+----
+cmake --preset=debug-gnu
+cmake --build --preset=debug-gnu
+----
+
+The build directory will be created according to the `cmake-build/<preset name>` pattern.
+For the example above, the `cmake-build/debug-gnu` directory will be created.
+
+Other available presets include:
+
+- `debug-gnu` (GNU Debug)
+- `release-gnu` (GNU Release)
+- `debug-llvm` (LLVM Debug)
+- `release-llvm` (LLVM Release)
+
+You can list all available presets with:
+
+[bash]
+----
+cmake --list-presets
+----
+
+=== Manual configuration
+
+If you prefer, you can configure and build the project manually by specifying the generator, build directory, and any options you need. For example, to use Ninja and g++ in Debug mode:
+
+[bash]
+----
+cmake -S . -B cmake-build/manual-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=g++
+cmake --build cmake-build/manual-debug
+----
+
+Adjust the options as needed for your compiler and build type.
