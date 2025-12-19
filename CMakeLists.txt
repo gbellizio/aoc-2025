@@ -15,7 +15,6 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 add_subdirectory(day_01) #2
 add_subdirectory(day_02) #2
 add_subdirectory(day_03) #2
-#add_subdirectory(day_04) #2
 add_subdirectory(day_05) #2
 add_subdirectory(day_06) #2
 add_subdirectory(day_07) #2

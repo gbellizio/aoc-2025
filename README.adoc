@@ -16,9 +16,11 @@ I combined `std::generator` with range adaptors and range algorithms.
 
 == Requirements
 
-* a {cpp}23 compatible compiler (g{plus}{plus}14, clang{plus}{plus}18, ...)
-* CMake >= 3.20
+* a {cpp}23 compatible compiler supporting std::generator (g{plus}{plus}15, ...)
+* CMake >= 3.28
 * ninja
+
+At the moment only the GNU standard library implementation supports `std::generator`, starting from version 15.
 
 == How to build
 
@@ -43,8 +45,6 @@ Other available presets include:
 
 - `debug-gnu` (GNU Debug)
 - `release-gnu` (GNU Release)
-- `debug-llvm` (LLVM Debug)
-- `release-llvm` (LLVM Release)
 
 You can list all available presets with:
 
@@ -64,3 +64,15 @@ cmake --build cmake-build/manual-debug
 ----
 
 Adjust the options as needed for your compiler and build type.
+
+== Running the solutions
+
+After building the project, you can run the solutions for each day. The executables are located in the build directory under `day_<day_number>/`. Simply execute the corresponding binary to see the results. The binaries take no arguments and read input from the corresponding `input.txt` file located in the same directory as the source code.
+
+== Solution for day 4 puzzle
+
+The solution for day 4 puzzle is located in the `day_04/` directory.
+I used `std::mdspan` so I had to use LLVM compiler and standard library.
+Since CMake does not permit mixing different compilers in the same project,
+I created a separate CMake project file for it.
+Refer to the `day_04/README.adoc` file for instructions on how to build and run the day 4 solution.

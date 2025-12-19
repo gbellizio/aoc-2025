@@ -1,0 +1,56 @@
+== Day 4 puzzle solution
+
+This directory contains my C++ solution to Day 4 of Advent of Code 2025.
+
+== Requirements
+
+* a {cpp}23 compatible compiler supporting std::mdspan
+* CMake >= 3.28
+* ninja
+
+At the moment only the LLVM standard library implementation supports std::mdspan, starting from version 18.
+
+== How to build
+
+=== Using cmake-presets (recommended)
+
+The simplest way to configure and build the project is to use the provided `CMakePresets.json` file. This allows you to select compiler and build type easily.
+
+To configure and build with a preset (for example, LLVM Debug):
+
+[bash]
+----
+cmake --preset=debug-llvm
+cmake --build --preset=debug-llvm
+----
+
+The build directory will be created according to the `cmake-build/day_04/<preset name>` pattern.
+For the example above, the `cmake-build/day_04/debug-llvm` directory will be created.
+
+Other available presets include:
+
+- `debug-llvm` (LLVM Debug)
+- `release-llvm` (LLVM Release)
+
+You can list all available presets with:
+
+[bash]
+----
+cmake --list-presets
+----
+
+=== Manual configuration
+
+If you prefer, you can configure and build the project manually by specifying the generator, build directory, and any options you need. For example, to use Ninja and g++ in Debug mode:
+
+[bash]
+----
+cmake -S . -B ../cmake-build/day_04/manual-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_CXX_FLAGS=-stdlib=libc++
+cmake --build ../cmake-build/manual-debug
+----
+
+Adjust the options as needed for your compiler and build type.
+
+== Running the solutions
+
+After building the project, you can run the solutions for Day 4 using the generated executables. The executables are located in the build directory under `day_04/<preset name>`. Simply execute the corresponding binary to see the results. The binaries take no arguments and read input from the corresponding `input.txt` file located in the same directory as the source code.
