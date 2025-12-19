@@ -1,0 +1,92 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "cmake-build/${presetName}",
+      "generator": "Ninja"
+    },
+    {
+      "name": "debug",
+      "hidden": true,
+      "inherits": ["base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "hidden": true,
+      "inherits": ["base"],
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "gnu",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "gcc15-cli"
+        }
+      }
+    },
+    {
+      "name": "llvm",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "debug-gnu",
+      "description": "GNU Debug configuration",
+      "inherits": ["debug", "gnu"]
+    },
+    {
+      "name": "release-gnu",
+      "description": "GNU Release configuration",
+      "inherits": ["release", "gnu"]
+    },
+    {
+      "name": "debug-llvm",
+      "description": "LLVM Debug configuration",
+      "inherits": ["debug", "llvm"]
+    },
+    {
+      "name": "release-llvm",
+      "description": "LLVM Release configuration",
+      "inherits": ["release", "llvm"]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug-gnu",
+      "configurePreset": "debug-gnu",
+      "description": "GNU Debug build"
+    },
+    {
+      "name": "release-gnu",
+      "configurePreset": "release-gnu",
+      "description": "GNU Release build"
+    },
+    {
+      "name": "debug-llvm",
+      "configurePreset": "debug-llvm",
+      "description": "LLVM Debug build"
+    },
+    {
+      "name": "release-llvm",
+      "configurePreset": "release-llvm",
+      "description": "LLVM Release build"
+    }
+  ]
+}
