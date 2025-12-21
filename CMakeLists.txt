@@ -18,6 +18,6 @@ add_subdirectory(day_03) #2
 add_subdirectory(day_05) #2
 add_subdirectory(day_06) #2
 add_subdirectory(day_07) #2
-#add_subdirectory(day_08) #2
+add_subdirectory(day_08) #2
 #add_subdirectory(day_09) #1
 #add_subdirectory(day_11) #2
